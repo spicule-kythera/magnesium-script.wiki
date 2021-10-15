@@ -124,4 +124,73 @@ The wait timeout may be adjusted via the `timeout` field, where the value is tim
 
 # Do While
 
-This expression is a
+This expression is a [Sub-Routine](./Glossary#sub-routines) and an iterator, where by the `do` block is a list of sub-expressions that will execute, so long as the `while` block predicate successfully resolves.
+
+The `do-while` expression is analogous to the logical do-while operation in most modern-languages. This means that the `do` block is guaranteed to run at least once and the predicate for iteration is checked at the **end** of each iteration rather than the start.
+
+There is currently only one operational mode of the `while` predicate:
+1. [Wait Type](./Glossary#wait-types) conditions
+
+In other words, the `do` block will run so long as the `wait` sub-expression embedded in the `while` predicate, executes without throwing any error.
+
+**Example:** Take a snapshot of the page, then go to the next page while there is next-button
+
+```yaml
+- do:
+    - wait: 10
+      until: page-loads
+
+    - snapshot: true
+
+    - click: element
+      locator-type: class
+      locator: Next
+  while:
+    wait: 10
+    until: element-clickable
+    locator-type: class
+    locator: Next
+```
+
+***
+
+# Dump Stack
+
+This expression is a developer/debug tool that may be used for development as well as a tool for sandbox-scripting in a local environment.
+
+This takes the stack of HTML contents captured by [Snapshot](./Expressions#snapshot) expressions and dumps them to disk as a directory of `.html` files.
+
+This operation may throw an `IOException` Exception if there are any issues pertaining to the file system. Issues may include but are not limited to:
+1. Permission denied to write to output directory
+1. No space available on disk
+
+If left uncaught, this will crash the script runtime.
+
+**Example**: Dump the stack to the user's documents folder in their home directory
+
+```yaml
+- dump-stack: '~/Documents'
+```
+
+**Tag Name:**
+
+The file-names generated when dumping the stack follow the pattern `<i>-<tag-name>.html` where `i` is the position in the stack that the HTML page was when taken, and `tag-name` is by default _"snapshot"_, _(ex: `0-snapshot.html`)_.
+
+The tag name may be adjusted via the `tag-name` field and can be provided any string of file-name-safe characters.
+
+**Example:** Dump the stack with a tag-name of "dingus"
+
+```yaml
+- dump-stack: '~/Documents'
+  tag-name: 'dingus'
+```
+
+One of the files generated may be: `~/Documents/0-dingus.html`
+
+***
+
+# For
+
+This expression is a [Sub-Routine](./Glossary#sub-routines) and an iterator, where by the `for` block is an iterator-selector which defines a set of items to iterate on and the `do` block is a list of sub-expressions that will execute for-each item in the iterator-selector.
+
+There is currently only one supported mode of operation

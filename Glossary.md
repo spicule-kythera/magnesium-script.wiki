@@ -20,7 +20,9 @@ See [W3 Schools](https://www.w3schools.com/cssref/css_selectors.asp) for more in
 
 # Sub-Routines
 
-Sub-Routines are expressions which have one or more expressions embedded in its execution. For instance, the [Do While](./)
+Sub-Routines are expressions which have one or more expressions embedded in its execution. For instance, the [Do While](./Expressions#do-while) is a sub-routine because the `do` block has a list of instructions to run, so long as the `while` predicate resolves or is true.
+
+Sub-routines are responsible for calling parse on each of sub-expressions within its own parse phase. Upon successful parsing, each sub-routine generates and contains its own `Program` which is executed as part of its own execute-phase.
 
 ***
 
@@ -31,7 +33,7 @@ Wait types are simply-put: different conditions to wait on. All of these conditi
 If the condition is not cleared within the `timeout` interval, an `org.openqa.selenium.support.ui.WebDriverWait.timeoutException` exception will be thrown, which, if left uncaught, will crash a script runtime.
 
 Available conditions are:
-* `alert-exits`: Wait until an alert appears in the browser
+* `alert-exists`: Wait until an alert appears in the browser
 * `element-exists`: Wait until the specified locator is found in the DOM
 * `element-visible`: Wait until the specified locator is visible _(enabled)_ in the DOM
 * `element-clickable`: Wait until the specified locator is a valid clickable element
