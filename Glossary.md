@@ -18,6 +18,14 @@ See [W3 Schools](https://www.w3schools.com/cssref/css_selectors.asp) for more in
 
 ***
 
+# Slug Names
+
+A slug-name is simply the lowest or right-most segment of a class-path or class-name.
+
+For example, if an exception such as `org.openqa.selenium.TimeoutException` is specified, its slug-name is `TimeoutException`.
+
+***
+
 # Sub-Routines
 
 Sub-Routines are expressions which have one or more expressions embedded in its execution. For instance, the [Do While](./Expressions#do-while) is a sub-routine because the `do` block has a list of instructions to run, so long as the `while` predicate resolves or is true.
