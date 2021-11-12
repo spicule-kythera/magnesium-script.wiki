@@ -308,7 +308,7 @@ Special-keys may be sent in-place-of string or character literals by specifying 
 
 The complete list of available special-keys may be found in the [Selenium Documentation](https://www.selenium.dev/selenium/docs/api/java/org/openqa/selenium/Keys.html).
 
-Only one single special-key may be sent per `send-keys` expression. Whether or not the input is a special key is automatically detected by matching the input to the regex pattern `{[a-zA-Z0-9_]+\}`.
+Only one single special-key may be sent per `send-keys` expression. Whether or not the input is a special key is automatically detected by matching the input to the regex pattern `\{[a-zA-Z]+[a-zA-Z\-_]+\}`.
 
 **Input Rate:**
 
