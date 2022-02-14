@@ -72,7 +72,7 @@ The value specified for the `break` field is inconsequential, and may be any val
 **Example:** Break from a do-while if an alert appeared
 
 ```yaml
-- do:
+- do-while:
     - if:
         wait: 1
         until: alert-exits
@@ -136,7 +136,7 @@ In other words, the `do` block will run so long as the `wait` sub-expression emb
 **Example:** Take a snapshot of the page, then go to the next page while there is next-button
 
 ```yaml
-- do:
+- do-while:
     - wait: 10
       until: page-loads
 
